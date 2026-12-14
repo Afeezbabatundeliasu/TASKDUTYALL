@@ -37,7 +37,7 @@ app.use(
 app.options('*', cors());
 app.use(express.json());
 
-// ✅ DB middleware — connect per request on serverless
+// ✅ DB middleware — runs per request (Vercel serverless safe)
 app.use(async (_req, _res, next) => {
   try {
     await connectDB();
@@ -47,14 +47,17 @@ app.use(async (_req, _res, next) => {
   }
 });
 
+// Auth routes first (public)
 app.use('/api/auth', authRoutes);
+
+// Task routes (protected)
 app.use('/api/tasks', protect, taskRoutes);
 
-// Local dev only
+// Local dev only; Vercel uses the exported app
 if (process.env.NODE_ENV !== 'production') {
   const PORT = process.env.PORT || 5000;
   app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 }
 
-// ✅ Keep ONLY module.exports (remove `export default app;`)
+// ✅ Keep ONLY this export (remove `export default app;`)
 module.exports = app;
