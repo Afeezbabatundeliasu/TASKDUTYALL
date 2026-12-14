@@ -6,40 +6,53 @@ import crypto from 'crypto';
 import { sendEmail } from '../services/emailService';
 import { passwordResetEmailTemplate, verificationEmailTemplate } from '../utils/emailTemplates';
 
+const normaliseEmail = (email: unknown) => (typeof email === 'string' ? email.trim().toLowerCase() : '');
+
 export const register = async (req: Request, res: Response) => {
   try {
-    const { name, email, password } = req.body;
+    const name = typeof req.body?.name === 'string' ? req.body.name.trim() : '';
+    const email = normaliseEmail(req.body?.email);
+    const password = typeof req.body?.password === 'string' ? req.body.password : '';
+
+    if (!name || !email || !password) {
+      return res.status(400).json({ error: 'Name, email and password are required' });
+    }
+    if (password.length < 6) {
+      return res.status(400).json({ error: 'Password must be at least 6 characters' });
+    }
+
     const existing = await User.findOne({ email });
     if (existing) return res.status(400).json({ error: 'Email already in use' });
 
-    const user = new User({ name, email, password });
+    // TEMPORARY: email verification is bypassed, so new users are verified straight away.
+    // To turn it back on: generate a token with user.generateVerificationToken(), email it,
+    // and leave isVerified false. One save instead of three.
+    const user = new User({ name, email, password, isVerified: true });
     await user.save();
-
-    // Generate verification token (kept for when email is re-enabled)
-    const verifyToken = user.generateVerificationToken();
-    await user.save();
-
-    //  TEMPORARILY: Auto-verify the user (email sending bypassed)
-    user.isVerified = true;
-    await user.save();
-
 
     const token = generateToken(user._id.toString());
 
     res.status(201).json({
       message: 'Registration successful. You can now log in.',
-      token, 
+      token,
       user: { id: user._id, name: user.name, email: user.email },
     });
   } catch (err) {
-    res.status(500).json({ error: (err as Error).message });
+    console.error('Register error:', err);
+    res.status(500).json({ error: 'Could not create your account. Please try again.' });
   }
 };
 
 export const login = async (req: Request, res: Response) => {
   try {
-    const { email, password } = req.body;
-    const user = await User.findOne({ email });
+    const email = normaliseEmail(req.body?.email);
+    const password = typeof req.body?.password === 'string' ? req.body.password : '';
+    if (!email || !password) {
+      return res.status(400).json({ error: 'Email and password are required' });
+    }
+
+    // Older accounts may have been saved with capital letters, so match either way
+    const user = (await User.findOne({ email })) ?? (await User.findOne({ email: req.body.email }));
     if (!user) return res.status(401).json({ error: 'Invalid credentials' });
 
     const isMatch = await user.comparePassword(password);
@@ -48,7 +61,8 @@ export const login = async (req: Request, res: Response) => {
     const token = generateToken(user._id.toString());
     res.json({ token, user: { id: user._id, name: user.name, email: user.email } });
   } catch (err) {
-    res.status(500).json({ error: (err as Error).message });
+    console.error('Login error:', err);
+    res.status(500).json({ error: 'Could not log you in. Please try again.' });
   }
 };
 
@@ -121,11 +135,12 @@ export const updateProfile = async (req: AuthRequest, res: Response): Promise<vo
 
 export const forgotPassword = async (req: Request, res: Response): Promise<void> => {
   try {
-    const { email } = req.body;
-    const user = await User.findOne({ email });
+    const email = normaliseEmail(req.body?.email);
+    const user = email ? await User.findOne({ email }) : null;
 
+    // Same reply whether or not the account exists, so nobody can check who is registered
     if (!user) {
-      res.status(404).json({ error: 'No user found with this email' });
+      res.json({ message: 'If that email has an account, a reset link is on its way.' });
       return;
     }
 

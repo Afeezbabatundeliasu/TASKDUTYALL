@@ -1,7 +1,8 @@
 import axios from 'axios';
 import type { Task, TaskInput } from '../types';
 
-const API_BASE = import.meta.env.VITE_API_URL || 'https://taskdutyy.vercel.app/';
+// Must end in /api (the server mounts routes at /api/auth and /api/tasks). Trailing slash removed.
+const API_BASE = (import.meta.env.VITE_API_URL || 'https://taskdutyy.vercel.app/api').replace(/\/+$/, '');
 
 export const api = axios.create({
   baseURL: API_BASE,
