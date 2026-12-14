@@ -11,11 +11,8 @@ import taskRoutes from './routes/taskRoutes';
 import authRoutes from './routes/authRoutes';
 import { protect } from './middleWare/auth';
 
-connectDB();
-
 const app = express();
 
-// CORS configuration - must be before routes
 const allowedOrigins = [
   'https://taskduty-tan.vercel.app',
   'http://localhost:5173',
@@ -25,7 +22,6 @@ const allowedOrigins = [
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow requests with no origin (mobile apps, curl) or listed origins
       if (!origin || allowedOrigins.includes(origin)) {
         callback(null, true);
       } else {
@@ -38,21 +34,26 @@ app.use(
   })
 );
 
-// Handle preflight OPTIONS requests explicitly
 app.options('*', cors());
-
 app.use(express.json());
 
-// Auth routes FIRST (public - no protection needed)
-app.use('/api/auth', authRoutes);
+// Ensure DB is connected before every request (works on Vercel serverless)
+app.use(async (_req, _res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
 
-// Task routes (protected)
+app.use('/api/auth', authRoutes);
 app.use('/api/tasks', protect, taskRoutes);
 
-// Local development server only (Vercel ignores this in production)
-const PORT = process.env.PORT || 5000;
 if (process.env.NODE_ENV !== 'production') {
+  const PORT = process.env.PORT || 5000;
   app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 }
 
+export default app;
 module.exports = app;
