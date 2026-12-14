@@ -53,11 +53,10 @@ app.use('/api/auth', authRoutes);
 // Task routes (protected)
 app.use('/api/tasks', protect, taskRoutes);
 
-// Local dev only; Vercel uses the exported app
+// Local dev only
 if (process.env.NODE_ENV !== 'production') {
   const PORT = process.env.PORT || 5000;
   app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 }
 
-// ✅ Keep ONLY this export (remove `export default app;`)
 module.exports = app;
