@@ -1,9 +1,11 @@
 import axios from 'axios';
 
-const BREVO_API_KEY = process.env.BREVO_API_KEY;
-const EMAIL_FROM = process.env.EMAIL_FROM || 'trinityegbukwu1@gmail.com';
-
 export const sendEmail = async (to: string, subject: string, html: string) => {
+  const BREVO_API_KEY = process.env.BREVO_API_KEY;
+  const EMAIL_FROM = process.env.EMAIL_FROM || 'afeezliasuu@gmail.com';
+
+  console.log('BREVO_API_KEY loaded?', BREVO_API_KEY ? 'YES' : 'NO (undefined)');
+
   try {
     const response = await axios.post(
       'https://api.brevo.com/v3/smtp/email',
@@ -15,8 +17,9 @@ export const sendEmail = async (to: string, subject: string, html: string) => {
       },
       {
         headers: {
-          'api-key': BREVO_API_KEY,
+          'api-key': BREVO_API_KEY as string,
           'Content-Type': 'application/json',
+          'Accept': 'application/json',
         },
       }
     );

@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Link, useNavigate } from 'react-router-dom';
-import { Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff, X } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const LoginPage = () => {
   const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState({ email: false, password: false });
-  const [loginError, setLoginError] = useState(''); 
+  const [loginError, setLoginError] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
@@ -17,15 +17,13 @@ const LoginPage = () => {
     const { name, value } = e.target;
     setForm({ ...form, [name]: value });
     setError({ ...error, [name]: false });
-    setLoginError(''); // Clear login error when user types
+    setLoginError('');
   };
 
   const togglePasswordVisibility = () => setShowPassword(!showPassword);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
-    // Clear previous login error
     setLoginError('');
 
     let hasError = false;
@@ -50,7 +48,6 @@ const LoginPage = () => {
       await login(form.email, form.password);
       navigate('/my-tasks');
     } catch (err: any) {
-      // 👇 Get error message from server response
       const errorMsg = err.response?.data?.error || 'Login failed. Please check your credentials.';
       setLoginError(errorMsg);
     } finally {
@@ -59,21 +56,51 @@ const LoginPage = () => {
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="min-h-screen flex items-center justify-center bg-gray-50 px-4"
-    >
-      <form
+    <div className="relative overflow-hidden min-h-screen flex items-center justify-center bg-gradient-to-br from-[#FCFAFF] via-white to-[#F9F5FF] px-4">
+      
+      {/* Ultra-light Background Brand Watermark (matches CoverComp) */}
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden select-none">
+        <div className="flex items-center gap-8">
+          <div className="w-64 h-64 rounded-[48px] border-[10px] border-[#E9D8FD] flex items-center justify-center">
+            <span className="font-[Poppins] font-bold text-[180px] leading-none text-[#E9D8FD]">
+              T
+            </span>
+          </div>
+          <span className="font-[Poppins] font-bold text-[140px] leading-none text-[#E9D8FD] tracking-tight">
+            TaskDuty
+          </span>
+        </div>
+      </div>
+
+      {/* Barely-there soft glow */}
+      <div className="pointer-events-none absolute -top-32 -left-32 w-[420px] h-[420px] rounded-full bg-[#974FD0]/[0.03] blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-32 -right-32 w-[420px] h-[420px] rounded-full bg-[#974FD0]/[0.03] blur-3xl" />
+
+      {/* Login Card */}
+      <motion.form
+        initial={{ opacity: 0, y: 30, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.5, ease: 'easeOut' }}
         onSubmit={handleSubmit}
-        className="bg-white p-6 rounded-2xl shadow-md w-full max-w-md"
+        className="relative z-10 bg-white/95 backdrop-blur-sm p-8 rounded-2xl shadow-xl shadow-[#974FD0]/10 border border-[#F0E4FA] w-full max-w-md"
       >
+        {/* Close X Button */}
+        <motion.button
+          whileHover={{ scale: 1.1, rotate: 90 }}
+          whileTap={{ scale: 0.9 }}
+          type="button"
+          onClick={() => navigate('/')}
+          aria-label="Close and go back to home"
+          className="absolute top-4 right-4 p-2 rounded-full text-[#737171] hover:text-[#974FD0] hover:bg-[#F5EEFC] transition-colors"
+        >
+          <X className="w-5 h-5" />
+        </motion.button>
+
         <motion.h2
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.2 }}
-          className="text-3xl font-bold text-center text-teal-900 mb-6"
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.15, duration: 0.4 }}
+          className="font-[Poppins] text-3xl font-bold text-center text-[#292929] mb-6"
         >
           Login
         </motion.h2>
@@ -91,22 +118,22 @@ const LoginPage = () => {
 
         {/* Email */}
         <motion.div
-          initial={{ opacity: 0, x: -10 }}
+          initial={{ opacity: 0, x: -15 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.1 }}
+          transition={{ delay: 0.2, duration: 0.4 }}
           className="mb-4"
         >
-          <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+          <label className="block text-sm font-medium text-[#292929] mb-1">Email</label>
           <input
             type="text"
             name="email"
             placeholder="Enter your email"
             value={form.email}
             onChange={handleChange}
-            className={`w-full px-4 py-2 border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-400 transition ${
+            className={`w-full px-4 py-2 border-2 rounded-xl focus:outline-none focus:ring-2 transition ${
               error.email
                 ? 'border-red-500 placeholder-red-500'
-                : 'border-gray-300'
+                : 'border-[#E9D8FD] bg-[#FAF7FE] focus:border-[#974FD0] focus:ring-[#974FD0]/25'
             }`}
           />
           {error.email && (
@@ -124,28 +151,28 @@ const LoginPage = () => {
 
         {/* Password with Eye Toggle */}
         <motion.div
-          initial={{ opacity: 0, x: -10 }}
+          initial={{ opacity: 0, x: -15 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.2 }}
-          className="relative mb-4"
+          transition={{ delay: 0.3, duration: 0.4 }}
+          className="relative mb-3"
         >
-          <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
+          <label className="block text-sm font-medium text-[#292929] mb-1">Password</label>
           <input
             type={showPassword ? 'text' : 'password'}
             name="password"
             placeholder="Enter your password (min 8 chars)"
             value={form.password}
             onChange={handleChange}
-            className={`w-full px-4 py-2 pr-12 border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-400 transition ${
+            className={`w-full px-4 py-2 pr-12 border-2 rounded-xl focus:outline-none focus:ring-2 transition ${
               error.password
                 ? 'border-red-500 placeholder-red-500'
-                : 'border-gray-300'
+                : 'border-[#E9D8FD] bg-[#FAF7FE] focus:border-[#974FD0] focus:ring-[#974FD0]/25'
             }`}
           />
           <button
             type="button"
             onClick={togglePasswordVisibility}
-            className="absolute right-3 top-10.75 transform -translate-y-1/2 text-gray-500 hover:text-gray-700 focus:outline-none"
+            className="absolute right-3 top-10.75 transform -translate-y-1/2 text-[#737171] hover:text-[#974FD0] focus:outline-none transition-colors"
             aria-label={showPassword ? 'Hide password' : 'Show password'}
           >
             {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
@@ -163,19 +190,23 @@ const LoginPage = () => {
           )}
         </motion.div>
 
-        {/* forgotPassword */}
-        <div className="text-right">
-          <Link to="/forgot-password" className="text-sm text-teal-600 hover:underline">
+        {/* Forgot Password */}
+        <div className="text-right mb-4">
+          <Link
+            to="/forgot-password"
+            className="text-sm text-[#974FD0] font-medium hover:underline hover:text-[#843eb8]"
+          >
             Forgot Password?
           </Link>
         </div>
 
+        {/* Submit Button */}
         <motion.button
-          whileHover={{ scale: 1.02 }}
+          whileHover={{ scale: 1.02, boxShadow: '0px 8px 20px rgba(151, 79, 208, 0.35)' }}
           whileTap={{ scale: 0.98 }}
           type="submit"
           disabled={loading}
-          className="w-full bg-teal-600 hover:bg-teal-700 text-white font-semibold py-2.5 rounded-xl transition duration-200 disabled:opacity-50 flex items-center justify-center gap-2"
+          className="w-full bg-[#974FD0] hover:bg-[#843eb8] text-[#FAF9FB] font-medium py-2.5 rounded-xl transition duration-200 disabled:opacity-50 flex items-center justify-center gap-2"
         >
           {loading ? (
             <>
@@ -190,14 +221,14 @@ const LoginPage = () => {
           )}
         </motion.button>
 
-        <p className="text-center text-sm text-gray-600 mt-4">
+        <p className="text-center text-sm text-[#737171] mt-4">
           Don't have an account?{' '}
-          <Link to="/register" className="text-teal-600 font-medium hover:underline">
+          <Link to="/register" className="text-[#974FD0] font-medium hover:underline hover:text-[#843eb8]">
             Register
           </Link>
         </p>
-      </form>
-    </motion.div>
+      </motion.form>
+    </div>
   );
 };
 
