@@ -75,10 +75,24 @@ app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
   });
 });
 
-// Local dev only. On Vercel, the exported app is used as the request handler.
+// Local dev only: connect to MongoDB FIRST, then start listening.
+// If the database can't be reached, the server doesn't start, so you know straight away.
+// (On Vercel there is no app.listen: the exported app handles each request and connects on demand.)
 if (!isVercel) {
-  const PORT = process.env.PORT || 5000;
-  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+  const PORT = Number(process.env.PORT) || 5000;
+
+  const start = async () => {
+    console.log('⏳ Connecting to MongoDB...');
+    try {
+      await connectDB();
+    } catch {
+      console.error('\n❌ Server NOT started: MongoDB is not connected (see the reason above).\n');
+      process.exit(1); // ts-node-dev waits for you to fix .env or code, then retries
+    }
+    app.listen(PORT, () => console.log(`🚀 Server running on http://localhost:${PORT}`));
+  };
+
+  start();
 }
 
 export default app;

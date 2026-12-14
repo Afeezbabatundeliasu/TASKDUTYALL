@@ -151,13 +151,23 @@ export const forgotPassword = async (req: Request, res: Response): Promise<void>
     // Create reset URL
     const resetUrl = `${process.env.FRONTEND_URL || 'http://localhost:5173'}/reset-password/${resetToken}`;
 
-    // Send the email
+    // Send the email. If it fails, remove the unused token and tell the user plainly
+    // (the exact Brevo reason is printed in the server terminal / Vercel logs).
     const emailContent = passwordResetEmailTemplate(user.name, resetUrl);
-    await sendEmail(user.email, emailContent.subject, emailContent.html);
+    try {
+      await sendEmail(user.email, emailContent.subject, emailContent.html);
+    } catch {
+      user.resetPasswordToken = undefined;
+      user.resetPasswordExpires = undefined;
+      await user.save();
+      res.status(502).json({ error: "We couldn't send the reset email right now. Please try again in a few minutes." });
+      return;
+    }
 
     res.json({ message: 'Password reset link sent to your email' });
   } catch (error) {
-    res.status(500).json({ error: (error as Error).message });
+    console.error('Forgot password error:', error);
+    res.status(500).json({ error: 'Something went wrong. Please try again.' });
   }
 };
 
