@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import type { Task } from '../types';
 import { fetchTrashedTasks, restoreTask, permanentDeleteTask } from '../services/api';
 import { motion } from 'framer-motion';
-import { Trash2, RotateCcw, Clock, ArrowUp, AlertTriangle, RefreshCw, AlertCircle } from 'lucide-react';
+import { Trash2, RotateCcw, Clock, AlertTriangle, RefreshCw, AlertCircle } from 'lucide-react';
 
 const BinPage: React.FC = () => {
   const [tasks, setTasks] = useState<Task[]>([]);

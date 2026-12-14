@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { forgotPassword } from '../services/authApi';
 import { motion } from 'framer-motion';
-import { Mail, Send, CheckCircle2, AlertCircle, X, ArrowLeft, ShieldCheck } from 'lucide-react';
+import { Mail, Send, CheckCircle2, AlertCircle, X, ShieldCheck } from 'lucide-react';
 import axios from 'axios';
 
 const ForgotPasswordPage = () => {
