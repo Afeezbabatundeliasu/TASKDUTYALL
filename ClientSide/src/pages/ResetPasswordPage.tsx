@@ -47,8 +47,8 @@ const ResetPasswordPage = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-      <div className="bg-white p-8 rounded-2xl shadow-md w-full max-w-md">
-        <h2 className="text-3xl font-bold text-center text-teal-900 mb-6">Create New Password</h2>
+      <div className="bg-white p-6 sm:p-8 rounded-2xl shadow-md w-full max-w-md">
+        <h2 className="text-2xl sm:text-3xl font-bold text-center text-teal-900 mb-6">Create New Password</h2>
         <p className="text-gray-600 text-center mb-6">
           Enter your new password below.
         </p>

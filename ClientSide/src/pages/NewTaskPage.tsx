@@ -86,7 +86,7 @@ export const NewTaskPage: React.FC<NewTaskPageProps> = ({ onTaskCreated }) => {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-[#FCFAFF] via-[#F9F5FF] to-[#F3EAFC] px-4 py-10">
+    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-[#FCFAFF] via-[#F9F5FF] to-[#F3EAFC] px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
       
       {/* Decorative animated background dots */}
       <motion.div
@@ -109,7 +109,7 @@ export const NewTaskPage: React.FC<NewTaskPageProps> = ({ onTaskCreated }) => {
           transition={{ duration: 0.5 }}
           className="mb-8"
         >
-          <h1 className="text-4xl font-[Poppins] font-bold text-[#292929] flex items-center gap-2">
+          <h1 className="text-3xl sm:text-4xl font-[Poppins] font-bold text-[#292929] flex items-center gap-2">
             New Task
             <Sparkles className="w-7 h-7 text-[#974FD0]" />
           </h1>
@@ -128,7 +128,7 @@ export const NewTaskPage: React.FC<NewTaskPageProps> = ({ onTaskCreated }) => {
             transition={{ duration: 0.6, ease: 'easeOut' }}
             className="lg:col-span-2 lg:sticky lg:top-8"
           >
-            <div className="relative bg-white rounded-3xl p-6 shadow-xl shadow-[#974FD0]/10 border border-[#F0E4FA] overflow-hidden">
+            <div className="relative bg-white rounded-3xl p-5 sm:p-6 shadow-xl shadow-[#974FD0]/10 border border-[#F0E4FA] overflow-hidden">
               {/* Top purple accent bar */}
               <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#974FD0] via-[#B27AE8] to-[#E9D8FD]" />
               
@@ -173,7 +173,7 @@ export const NewTaskPage: React.FC<NewTaskPageProps> = ({ onTaskCreated }) => {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, ease: 'easeOut', delay: 0.1 }}
             onSubmit={handleSubmit}
-            className="lg:col-span-3 bg-white p-8 rounded-3xl shadow-xl shadow-[#974FD0]/10 border border-[#F0E4FA] space-y-6"
+            className="lg:col-span-3 bg-white p-5 sm:p-8 rounded-3xl shadow-xl shadow-[#974FD0]/10 border border-[#F0E4FA] space-y-6"
           >
             {/* Task Title */}
             <div>

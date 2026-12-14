@@ -92,7 +92,7 @@ export const MyTaskPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#FCFAFF] via-white to-[#F9F5FF] px-4 py-8">
+    <div className="min-h-screen bg-gradient-to-br from-[#FCFAFF] via-white to-[#F9F5FF] px-4 sm:px-6 lg:px-8 py-8">
       <div className="max-w-6xl mx-auto">
 
         {/* Header */}
@@ -103,7 +103,7 @@ export const MyTaskPage: React.FC = () => {
           className="flex justify-between items-center mb-8 flex-wrap gap-4"
         >
           <div>
-            <h1 className="text-3xl font-[Poppins] font-bold text-[#292929] flex items-center gap-2">
+            <h1 className="text-2xl sm:text-3xl font-[Poppins] font-bold text-[#292929] flex items-center gap-2">
               My Tasks
               <Sparkles className="w-6 h-6 text-[#974FD0]" />
             </h1>
@@ -116,7 +116,7 @@ export const MyTaskPage: React.FC = () => {
             whileHover={{ scale: 1.04, boxShadow: '0px 8px 20px rgba(151, 79, 208, 0.35)' }}
             whileTap={{ scale: 0.96 }}
             onClick={handleAddNew}
-            className="inline-flex items-center gap-2 bg-[#974FD0] hover:bg-[#843eb8] text-[#FAF9FB] font-[Poppins] font-medium px-6 py-2.5 rounded-xl shadow-md transition-colors"
+            className="inline-flex w-full sm:w-auto justify-center items-center gap-2 bg-[#974FD0] hover:bg-[#843eb8] text-[#FAF9FB] font-[Poppins] font-medium px-6 py-3 sm:py-2.5 rounded-xl shadow-md transition-colors"
           >
             <Plus className="w-4 h-4" />
             Add New Task
@@ -124,7 +124,7 @@ export const MyTaskPage: React.FC = () => {
         </motion.div>
 
         {/* Stats Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-8">
           {[
             { label: 'Total Tasks', value: totalTasks, icon: ClipboardList, color: 'text-[#974FD0]', bg: 'bg-[#F5EEFC]' },
             { label: 'Active', value: activeTasks, icon: Clock, color: 'text-amber-600', bg: 'bg-amber-50' },
@@ -155,7 +155,7 @@ export const MyTaskPage: React.FC = () => {
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.25, ease: 'easeOut' }}
-              className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl shadow-[#974FD0]/20 border border-[#F0E4FA]"
+              className="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl shadow-[#974FD0]/20 border border-[#F0E4FA]"
             >
               <TaskForm
                 onSubmit={handleSubmit}
@@ -175,7 +175,7 @@ export const MyTaskPage: React.FC = () => {
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.35, duration: 0.5 }}
-            className="relative bg-white/90 backdrop-blur-sm rounded-3xl border-2 border-dashed border-[#E9D8FD] p-12 text-center shadow-lg shadow-[#974FD0]/5 overflow-hidden mt-6"
+            className="relative bg-white/90 backdrop-blur-sm rounded-3xl border-2 border-dashed border-[#E9D8FD] p-6 sm:p-12 text-center shadow-lg shadow-[#974FD0]/5 overflow-hidden mt-6"
           >
             {/* Soft corner glows */}
             <div className="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-[#974FD0]/10 blur-3xl" />

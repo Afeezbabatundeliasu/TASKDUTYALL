@@ -114,10 +114,10 @@ export const EditTaskPage: React.FC = () => {
         >
            Back
         </button>
-        <h1 className="text-3xl font-[Poppins] font-bold text-[#134e4a]">Edit Task</h1>
+        <h1 className="text-2xl sm:text-3xl font-[Poppins] font-bold text-[#134e4a]">Edit Task</h1>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-6 bg-[#FFFFFF] p-6 rounded-2xl shadow-md">
+      <form onSubmit={handleSubmit} className="space-y-6 bg-[#FFFFFF] p-5 sm:p-6 rounded-2xl shadow-md">
         <div>
           <label className="block text-[#374151] font-[Poppins] font-semibold mb-2">Task Title</label>
           <input

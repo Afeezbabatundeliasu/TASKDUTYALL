@@ -56,11 +56,11 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="relative overflow-hidden min-h-screen flex items-center justify-center bg-gradient-to-br from-[#FCFAFF] via-white to-[#F9F5FF] px-4">
+    <div className="relative overflow-hidden min-h-screen flex items-center justify-center bg-gradient-to-br from-[#FCFAFF] via-white to-[#F9F5FF] px-4 py-10">
       
       {/* Ultra-light Background Brand Watermark (matches CoverComp) */}
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden select-none">
-        <div className="flex items-center gap-8">
+        <div className="flex items-center gap-8 scale-[0.4] sm:scale-[0.65] lg:scale-100">
           <div className="w-64 h-64 rounded-[48px] border-[10px] border-[#E9D8FD] flex items-center justify-center">
             <span className="font-[Poppins] font-bold text-[180px] leading-none text-[#E9D8FD]">
               T
@@ -82,7 +82,7 @@ const LoginPage = () => {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.5, ease: 'easeOut' }}
         onSubmit={handleSubmit}
-        className="relative z-10 bg-white/95 backdrop-blur-sm p-8 rounded-2xl shadow-xl shadow-[#974FD0]/10 border border-[#F0E4FA] w-full max-w-md"
+        className="relative z-10 bg-white/95 backdrop-blur-sm p-6 sm:p-8 rounded-2xl shadow-xl shadow-[#974FD0]/10 border border-[#F0E4FA] w-full max-w-md"
       >
         {/* Close X Button */}
         <motion.button
@@ -100,7 +100,7 @@ const LoginPage = () => {
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15, duration: 0.4 }}
-          className="font-[Poppins] text-3xl font-bold text-center text-[#292929] mb-6"
+          className="font-[Poppins] text-2xl sm:text-3xl font-bold text-center text-[#292929] mb-6"
         >
           Login
         </motion.h2>

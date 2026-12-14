@@ -1,15 +1,22 @@
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import Group from '../../assets/Group 1.png';
 import Ellipse from '../../assets/Ellipse 1.png';
-import { motion } from 'framer-motion';
-import { LogOut } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { LogOut, Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 const NavBar = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [avatar, setAvatar] = useState<string | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+
+  // Close the phone menu whenever the page changes
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
 
   useEffect(() => {
     const loadAvatar = () => {
@@ -34,7 +41,7 @@ const NavBar = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 relative overflow-hidden bg-gradient-to-r from-white via-[#FAF7FE] to-[#F3EAFC] backdrop-blur-xl border-b border-[#E9D8FD]/70 shadow-sm shadow-[#974FD0]/5">
+    <header className="sticky top-0 z-40 overflow-hidden bg-gradient-to-r from-white via-[#FAF7FE] to-[#F3EAFC] backdrop-blur-xl border-b border-[#E9D8FD]/70 shadow-sm shadow-[#974FD0]/5">
       
       {/* Decorative background layer */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -64,20 +71,20 @@ const NavBar = () => {
             <motion.img
               whileHover={{ rotate: -8, scale: 1.08 }}
               transition={{ type: 'spring', stiffness: 300, damping: 15 }}
-              className="w-10 h-10"
+              className="w-9 h-9 sm:w-10 sm:h-10"
               src={Group}
               alt="TaskDuty logo"
             />
-            <span className="font-[Poppins] font-bold text-[26px] leading-none tracking-tight bg-gradient-to-r from-[#2D0050] via-[#974FD0] to-[#2D0050] bg-clip-text text-transparent">
+            <span className="font-[Poppins] font-bold text-[22px] sm:text-[26px] leading-none max-[359px]:hidden tracking-tight bg-gradient-to-r from-[#2D0050] via-[#974FD0] to-[#2D0050] bg-clip-text text-transparent">
               TaskDuty
             </span>
           </Link>
 
           {/* Right side */}
-          <nav className="flex items-center gap-2 sm:gap-3">
+          <nav aria-label="Main" className="flex items-center gap-2 sm:gap-3">
             {user ? (
               <>
-                <NavLink to="/new-task" className={linkClass}>
+                <NavLink to="/new-task" className={(a) => `${linkClass(a)} hidden md:inline-block`}>
                   {({ isActive }) => (
                     <>
                       Create
@@ -91,7 +98,7 @@ const NavBar = () => {
                   )}
                 </NavLink>
 
-                <NavLink to="/my-tasks" className={linkClass}>
+                <NavLink to="/my-tasks" className={(a) => `${linkClass(a)} hidden md:inline-block`}>
                   {({ isActive }) => (
                     <>
                       Workspace
@@ -105,7 +112,7 @@ const NavBar = () => {
                   )}
                 </NavLink>
 
-                <NavLink to="/bin" className={linkClass}>
+                <NavLink to="/bin" className={(a) => `${linkClass(a)} hidden md:inline-block`}>
                   {({ isActive }) => (
                     <>
                       Archive
@@ -123,13 +130,13 @@ const NavBar = () => {
                 <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
                   <Link
                     to="/profile"
-                    className="flex items-center gap-2 pl-3 pr-1 py-1 rounded-full border border-[#E9D8FD] bg-white/70 hover:border-[#974FD0] hover:bg-[#F5EEFC] transition-all"
+                    className="flex items-center gap-2 p-0.5 lg:pl-3 lg:pr-1 lg:py-1 rounded-full border border-[#E9D8FD] bg-white/70 hover:border-[#974FD0] hover:bg-[#F5EEFC] transition-all"
                   >
-                    <span className="font-[Poppins] text-[#292929] text-[14px] font-medium hidden sm:block">
+                    <span className="font-[Poppins] text-[#292929] text-[14px] font-medium hidden lg:block max-w-[140px] truncate">
                       {user.name}
                     </span>
 
-                    <div className="relative w-11 h-11 rounded-full overflow-hidden border-2 border-[#974FD0] bg-[#F5EEFC] flex items-center justify-center shrink-0">
+                    <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden border-2 border-[#974FD0] bg-[#F5EEFC] flex items-center justify-center shrink-0">
                       {avatar ? (
                         <img
                           src={avatar}
@@ -147,16 +154,28 @@ const NavBar = () => {
                   </Link>
                 </motion.div>
 
-                {/* Logout */}
+                {/* Logout (desktop; on phones it's in the menu) */}
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={handleLogout}
-                  className="inline-flex items-center gap-1.5 font-[Poppins] text-sm text-[#737171] hover:text-red-600 hover:bg-red-50 px-3 py-2 rounded-lg transition-colors"
+                  className="hidden md:inline-flex items-center gap-1.5 font-[Poppins] text-sm text-[#737171] hover:text-red-600 hover:bg-red-50 px-3 py-2 rounded-lg transition-colors"
                 >
                   <LogOut className="w-4 h-4" />
-                  <span className="hidden sm:inline">Logout</span>
+                  <span className="hidden lg:inline">Logout</span>
                 </motion.button>
+
+                {/* Phone menu button */}
+                <button
+                  type="button"
+                  onClick={() => setMenuOpen((o) => !o)}
+                  aria-expanded={menuOpen}
+                  aria-controls="mobile-menu"
+                  aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+                  className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#292929] hover:bg-[#F5EEFC] hover:text-[#974FD0] transition-colors"
+                >
+                  {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                </button>
               </>
             ) : (
               <>
@@ -165,7 +184,7 @@ const NavBar = () => {
                 </NavLink>
                 <NavLink
                   to="/register"
-                  className="font-[Poppins] font-medium text-[16px] text-white bg-[#974FD0] hover:bg-[#843eb8] px-5 py-2 rounded-lg transition-colors shadow-md shadow-[#974FD0]/25"
+                  className="font-[Poppins] font-medium text-[15px] sm:text-[16px] text-white bg-[#974FD0] hover:bg-[#843eb8] px-4 sm:px-5 py-2 rounded-lg transition-colors shadow-md shadow-[#974FD0]/25"
                 >
                   Register
                 </NavLink>
@@ -173,6 +192,50 @@ const NavBar = () => {
             )}
           </nav>
         </div>
+
+        {/* Phone menu panel */}
+        <AnimatePresence initial={false}>
+          {user && menuOpen && (
+            <motion.div
+              id="mobile-menu"
+              key="mobile-menu"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.2, ease: 'easeOut' }}
+              className="md:hidden overflow-hidden"
+            >
+              <div className="flex flex-col gap-1 pb-4 pt-1 border-t border-[#E9D8FD]/70">
+                {[
+                  { to: '/new-task', label: 'Create task' },
+                  { to: '/my-tasks', label: 'Workspace' },
+                  { to: '/bin', label: 'Archive' },
+                  { to: '/profile', label: 'Profile' },
+                ].map((item) => (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    className={({ isActive }) =>
+                      `font-[Poppins] font-medium text-[16px] px-3 py-3 rounded-lg transition-colors ${
+                        isActive ? 'text-[#974FD0] bg-[#F5EEFC]' : 'text-[#292929] hover:bg-[#F5EEFC]/60'
+                      }`
+                    }
+                  >
+                    {item.label}
+                  </NavLink>
+                ))}
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="flex items-center gap-2 font-[Poppins] font-medium text-[16px] text-left px-3 py-3 rounded-lg text-red-600 hover:bg-red-50 transition-colors"
+                >
+                  <LogOut className="w-4 h-4" />
+                  Logout
+                </button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </header>
   );

@@ -79,7 +79,7 @@ const RegisterPage = () => {
         initial={{ x: -80, opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
         transition={{ duration: 0.7, ease: 'easeOut' }}
-        className="hidden lg:flex lg:w-1/2 relative bg-gradient-to-br from-[#974FD0] via-[#7E3BB8] to-[#4F1D78] flex-col justify-between p-12 text-white overflow-hidden"
+        className="hidden lg:flex lg:w-1/2 relative bg-gradient-to-br from-[#974FD0] via-[#7E3BB8] to-[#4F1D78] flex-col justify-between p-10 xl:p-12 text-white overflow-hidden"
       >
         {/* Floating orbs */}
         <motion.div
@@ -155,14 +155,14 @@ const RegisterPage = () => {
       </motion.div>
 
       {/* Right Form Panel */}
-      <div className="relative w-full lg:w-1/2 flex items-center justify-center px-4 py-10">
+      <div className="relative w-full lg:w-1/2 flex items-center justify-center px-4 py-10 sm:px-8">
         <div className="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-[#974FD0]/[0.05] blur-3xl" />
 
         <motion.div
           initial={{ opacity: 0, x: 40 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="relative z-10 w-full max-w-md bg-white p-8 rounded-3xl shadow-xl shadow-[#974FD0]/10 border border-[#F0E4FA]"
+          className="relative z-10 w-full max-w-md bg-white p-6 sm:p-8 rounded-3xl shadow-xl shadow-[#974FD0]/10 border border-[#F0E4FA]"
         >
           {/* Close X to Home */}
           <motion.button
@@ -180,7 +180,7 @@ const RegisterPage = () => {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15, duration: 0.4 }}
-            className="font-[Poppins] text-3xl font-bold text-[#292929] mb-6"
+            className="font-[Poppins] text-2xl sm:text-3xl font-bold text-[#292929] mb-6"
           >
             Create Account
           </motion.h2>

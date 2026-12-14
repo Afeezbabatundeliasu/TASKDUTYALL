@@ -132,7 +132,7 @@ const ProfilePage = () => {
   const initial = (user?.name || name || 'U').charAt(0).toUpperCase();
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-[#FCFAFF] via-white to-[#F9F5FF] px-4 py-10">
+    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-[#FCFAFF] via-white to-[#F9F5FF] px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
       {/* Decorative glows */}
       <motion.div
         animate={{ y: [0, -15, 0] }}
@@ -153,7 +153,7 @@ const ProfilePage = () => {
           transition={{ duration: 0.5 }}
           className="mb-8"
         >
-          <h1 className="text-3xl font-[Poppins] font-bold text-[#292929] flex items-center gap-2">
+          <h1 className="text-2xl sm:text-3xl font-[Poppins] font-bold text-[#292929] flex items-center gap-2">
             Profile
             <Sparkles className="w-6 h-6 text-[#974FD0]" />
           </h1>
@@ -241,7 +241,7 @@ const ProfilePage = () => {
             </div>
 
             {/* Live Stats Card */}
-            <div className="bg-white rounded-3xl p-5 shadow-md shadow-[#974FD0]/5 border border-[#F0E4FA] grid grid-cols-3 gap-3">
+            <div className="bg-white rounded-3xl p-4 sm:p-5 shadow-md shadow-[#974FD0]/5 border border-[#F0E4FA] grid grid-cols-3 gap-2 sm:gap-3">
               <div className="text-center">
                 <ClipboardList className="w-5 h-5 text-[#974FD0] mx-auto mb-1" />
                 <p className="text-xl font-bold text-[#292929] font-[Poppins]">{stats.total}</p>
@@ -279,7 +279,7 @@ const ProfilePage = () => {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, ease: 'easeOut', delay: 0.1 }}
             onSubmit={handleUpdate}
-            className="lg:col-span-3 bg-white p-8 rounded-3xl shadow-xl shadow-[#974FD0]/10 border border-[#F0E4FA] space-y-6"
+            className="lg:col-span-3 bg-white p-5 sm:p-8 rounded-3xl shadow-xl shadow-[#974FD0]/10 border border-[#F0E4FA] space-y-6"
           >
             <h2 className="font-[Poppins] text-xl font-semibold text-[#292929]">
               Account Settings

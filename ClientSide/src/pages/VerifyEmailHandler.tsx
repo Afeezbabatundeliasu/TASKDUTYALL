@@ -28,7 +28,7 @@ const VerifyEmailHandler = () => {
 
   if (status === 'loading') {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+      <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
         <div className="text-teal-600 text-xl">Verifying your email...</div>
       </div>
     );
@@ -36,7 +36,7 @@ const VerifyEmailHandler = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-      <div className={`bg-white p-8 rounded-2xl shadow-md max-w-md w-full text-center ${status === 'error' ? 'border-red-500' : 'border-green-500'}`}>
+      <div className={`bg-white p-6 sm:p-8 rounded-2xl shadow-md max-w-md w-full text-center ${status === 'error' ? 'border-red-500' : 'border-green-500'}`}>
         <h2 className={`text-2xl font-bold ${status === 'error' ? 'text-red-600' : 'text-green-600'}`}>
           {status === 'error' ? 'Verification Failed' : 'Verification Successful'}
         </h2>

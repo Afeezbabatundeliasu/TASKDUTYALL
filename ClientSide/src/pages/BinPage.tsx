@@ -69,7 +69,7 @@ const BinPage: React.FC = () => {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#FCFAFF] via-white to-[#F9F5FF] px-4 py-10">
+      <div className="min-h-screen bg-gradient-to-br from-[#FCFAFF] via-white to-[#F9F5FF] px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: -15 }}
@@ -79,7 +79,7 @@ const BinPage: React.FC = () => {
             <div className="w-14 h-14 rounded-2xl bg-[#F5EEFC] border border-[#E9D8FD] flex items-center justify-center">
               <Trash2 className="w-7 h-7 text-[#974FD0]" />
             </div>
-            <h1 className="text-3xl font-[Poppins] font-bold text-[#292929]">Bin</h1>
+            <h1 className="text-2xl sm:text-3xl font-[Poppins] font-bold text-[#292929]">Bin</h1>
           </motion.div>
 
           <motion.div
@@ -107,8 +107,8 @@ const BinPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#FCFAFF] via-white to-[#F9F5FF] px-4 py-10">
-      <div className="max-w-5xl mx-auto">
+    <div className="min-h-screen bg-gradient-to-br from-[#FCFAFF] via-white to-[#F9F5FF] px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div className="max-w-6xl mx-auto">
 
         {/* Header */}
         <motion.div
@@ -122,7 +122,7 @@ const BinPage: React.FC = () => {
               <Trash2 className="w-7 h-7 text-[#974FD0]" />
             </div>
             <div>
-              <h1 className="text-3xl font-[Poppins] font-bold text-[#292929] flex items-center gap-2">
+              <h1 className="text-2xl sm:text-3xl font-[Poppins] font-bold text-[#292929] flex items-center gap-2">
                 Bin
                 {tasks.length > 0 && (
                   <span className="text-sm font-semibold bg-[#F5EEFC] text-[#974FD0] px-3 py-1 rounded-full">
@@ -143,7 +143,7 @@ const BinPage: React.FC = () => {
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.15, duration: 0.5 }}
-            className="relative bg-white/90 backdrop-blur-sm rounded-3xl border-2 border-dashed border-[#E9D8FD] p-12 text-center shadow-lg shadow-[#974FD0]/5 overflow-hidden"
+            className="relative bg-white/90 backdrop-blur-sm rounded-3xl border-2 border-dashed border-[#E9D8FD] p-6 sm:p-12 text-center shadow-lg shadow-[#974FD0]/5 overflow-hidden"
           >
             <div className="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-[#974FD0]/10 blur-3xl" />
             <div className="pointer-events-none absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-[#E9D8FD]/30 blur-3xl" />
@@ -165,7 +165,7 @@ const BinPage: React.FC = () => {
           </motion.div>
         ) : (
           /* Deleted Tasks Grid */
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
             {tasks.map((task, idx) => (
               <motion.div
                 key={task._id}
@@ -195,7 +195,7 @@ const BinPage: React.FC = () => {
                   </div>
 
                   {/* Actions */}
-                  <div className="flex items-center gap-3 mt-5">
+                  <div className="flex flex-wrap items-center gap-3 mt-5">
                     <motion.button
                       whileHover={{ scale: 1.04 }}
                       whileTap={{ scale: 0.96 }}

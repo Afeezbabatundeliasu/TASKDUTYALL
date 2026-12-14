@@ -19,7 +19,7 @@ const CoverPage = () => {
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.5, ease: "easeOut" }}
-          className="flex items-center gap-8"
+          className="flex items-center gap-8 scale-[0.35] sm:scale-[0.6] lg:scale-90 xl:scale-100"
         >
           {/* Ghosted T mark — light purple tint, no solid box */}
           <div className="w-64 h-64 rounded-[48px] border-[10px] border-[#E9D8FD] flex items-center justify-center">
@@ -41,23 +41,23 @@ const CoverPage = () => {
       <div className="relative z-10">
         <NavBar />
         <div className="container mx-auto w-11/12">
-          <div className="flex flex-row justify-center items-center gap-58 pt-12">
+          <div className="flex flex-col lg:flex-row justify-center items-center gap-10 lg:gap-16 xl:gap-24 pt-10 sm:pt-14 lg:pt-20 pb-16">
             
             {/* Left Text Section */}
             <motion.div
               initial={{ opacity: 0, x: -40 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7, ease: "easeOut" }}
-              className="flex flex-col justify-center items-start gap-5"
+              className="flex flex-col justify-center items-center lg:items-start text-center lg:text-left gap-5 w-full max-w-xl"
             >
               <motion.h2
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.15, duration: 0.6 }}
-                className="font-[Poppins] font-medium text-[#292929] text-[30px] leading-[100%] tracking-normal w-120"
+                className="font-[Poppins] font-medium text-[#292929] text-[28px] sm:text-[34px] lg:text-[38px] leading-[1.15] tracking-normal"
               >
                 Manage your Tasks on{" "}
-                <span className="font-[Poppins] font-medium text-[#974FD0] text-[30px] leading-[100%] tracking-normal">
+                <span className="font-[Poppins] font-medium text-[#974FD0]">
                   TaskDuty
                 </span>
               </motion.h2>
@@ -66,7 +66,7 @@ const CoverPage = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3, duration: 0.6 }}
-                className="font-[Poppins] font-bold text-[#090808] text-[16px] leading-[normal] tracking-normal w-115"
+                className="font-[Poppins] font-bold text-[#090808] text-[15px] sm:text-[16px] leading-relaxed tracking-normal"
               >
                 Take control of your workflow with TaskDuty. Easily create, prioritize, and track your daily tasks in one intuitive workspace. Whether managing personal errands or complex projects, TaskDuty gives you the clarity to stay focused, meet your deadlines, and achieve your goals without feeling overwhelmed.
               </motion.p>
@@ -79,7 +79,7 @@ const CoverPage = () => {
                 whileTap={{ scale: 0.95 }}
                 type="button"
                 onClick={handleGoToMyTasks}
-                className="bg-[#974FD0] py-2.5 px-6.25 rounded-lg transition-colors hover:bg-[#843eb8]"
+                className="bg-[#974FD0] py-3 px-7 rounded-lg transition-colors hover:bg-[#843eb8] w-full sm:w-auto"
               >
                 <p className="font-[Poppins] font-medium text-[#FAF9FB] text-[16px] leading-[100%] tracking-normal">
                   Go to My Tasks
@@ -92,8 +92,9 @@ const CoverPage = () => {
               initial={{ opacity: 0, x: 40, scale: 0.95 }}
               animate={{ opacity: 1, x: 0, scale: 1 }}
               transition={{ delay: 0.25, duration: 0.7, ease: "easeOut" }}
+              className="w-full flex justify-center lg:w-auto"
             >
-              <img className="w-[418.56px] h-[396.2px]" src={Component} alt="Component" />
+              <img className="w-full max-w-[300px] sm:max-w-[380px] lg:max-w-[420px] xl:max-w-[480px] h-auto" src={Component} alt="Illustration of people managing a task list" />
             </motion.div>
 
           </div>

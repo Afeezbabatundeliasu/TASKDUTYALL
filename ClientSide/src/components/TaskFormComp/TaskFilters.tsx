@@ -16,7 +16,7 @@ const TaskFilters: React.FC<TaskFiltersProps> = ({ filters, onFilterChange }) =>
   };
 
   return (
-    <div className="flex flex-wrap gap-4 mb-6 bg-[#FFFFFF] p-4 rounded-xl shadow-sm">
+    <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 mb-6 bg-[#FFFFFF] p-4 rounded-xl shadow-sm">
       <div className="flex items-center gap-2">
         <label className="font-[Poppins] font-medium text-[#374151]">Category:</label>
         <select

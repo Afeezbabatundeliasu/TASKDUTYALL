@@ -1,8 +1,11 @@
 import axios from 'axios';
 import type { Task, TaskInput } from '../types';
 
-// Must end in /api (the server mounts routes at /api/auth and /api/tasks). Trailing slash removed.
-const API_BASE = (import.meta.env.VITE_API_URL || 'https://taskdutyy.vercel.app/api').replace(/\/+$/, '');
+// The server mounts its routes at /api/auth and /api/tasks.
+// Accepts VITE_API_URL with or without "/api" and a trailing slash, so
+// "https://taskdutyy.vercel.app", ".../" and ".../api" all work.
+const rawBase = (import.meta.env.VITE_API_URL || 'https://taskdutyy.vercel.app').trim().replace(/\/+$/, '');
+const API_BASE = rawBase.endsWith('/api') ? rawBase : `${rawBase}/api`;
 
 export const api = axios.create({
   baseURL: API_BASE,
