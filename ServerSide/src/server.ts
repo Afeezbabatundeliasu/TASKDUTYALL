@@ -1,5 +1,5 @@
 import dotenv from 'dotenv';
-dotenv.config(); // MUST be the very first thing that executes
+dotenv.config(); // MUST be first
 
 import dns from 'dns';
 dns.setServers(['8.8.8.8', '8.8.4.4']);
@@ -37,7 +37,7 @@ app.use(
 app.options('*', cors());
 app.use(express.json());
 
-// Ensure DB is connected before every request (works on Vercel serverless)
+// ✅ DB middleware — connect per request on serverless
 app.use(async (_req, _res, next) => {
   try {
     await connectDB();
@@ -50,10 +50,11 @@ app.use(async (_req, _res, next) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/tasks', protect, taskRoutes);
 
+// Local dev only
 if (process.env.NODE_ENV !== 'production') {
   const PORT = process.env.PORT || 5000;
   app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 }
 
-export default app;
+// ✅ Keep ONLY module.exports (remove `export default app;`)
 module.exports = app;
